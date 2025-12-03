@@ -1,11 +1,11 @@
-const BASE_URL = 'http://localhost:3000';
+const BASE_URL = 'http://127.0.0.1:5000';
 
 const fetchData = async (URL) => {
     try {
         const res = await fetch(BASE_URL + URL);
         // await sleep(1000)
         console.log('done');
-        
+
         return res.json();
     } catch (error) {
         console.log(error);

@@ -5,25 +5,26 @@
         <div class="details">
             <div>
                 <table class="info">
-                    <tr>
-                        <td>ID</td>
-                        <td>#{{ pokemon.id }}</td>
-                    </tr>
-                    <tr>
-                        <td>Height</td>
-                        <td>{{ pokemon.height / 10 }}m</td>
-                    </tr>
-                    <tr>
-                        <td>Weight</td>
-                        <td>{{ pokemon.weight / 10 }}kg</td>
-                    </tr>
-                    <tr>
-                        <td>{{ pokemon.abilities.length > 1 ? 'Abilities' : 'Ability' }}</td>
-                        <td class="abilities">
-                            <span v-for="(ability, index) in pokemon.abilities" :key="index">{{ ability.ability.name
-                                }}</span>
-                        </td>
-                    </tr>
+                    <tbody>
+                        <tr>
+                            <td>ID</td>
+                            <td>#{{ pokemon.id }}</td>
+                        </tr>
+                        <tr>
+                            <td>Height</td>
+                            <td>{{ pokemon.height / 10 }}m</td>
+                        </tr>
+                        <tr>
+                            <td>Weight</td>
+                            <td>{{ pokemon.weight / 10 }}kg</td>
+                        </tr>
+                        <tr>
+                            <td>{{ pokemon.abilities.length > 1 ? 'Abilities' : 'Ability' }}</td>
+                            <td class="abilities">
+                                <span v-for="(ability, index) in pokemon.abilities" :key="index">{{ ability }}</span>
+                            </td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
             <div>
@@ -32,18 +33,20 @@
             </div>
             <div>
                 <table class="stats">
-                    <tr v-for="(stat, index) in pokemon.stats" :key="index">
-                        <td>{{ statsNames[stat.stat.name] }}</td>
-                        <td class="stat-bar" :style="{ width: barWidth + 'px' }">
-                            <span class="bar-item" :style="{ width: (stat.base_stat * maxStatDif) + 'px' }">
-                                {{ stat.base_stat }}
-                            </span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Total</td>
-                        <td>{{ totalStats }}</td>
-                    </tr>
+                    <tbody>
+                        <tr v-for="(baseStat, stat, index) in pokemon.stats" :key="index">
+                            <td>{{ statsNames[stat] }}</td>
+                            <td class="stat-bar" :style="{ width: barWidth + 'px' }">
+                                <span class="bar-item" :style="{ width: (baseStat * maxStatDif) + 'px' }">
+                                    {{ baseStat }}
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Total</td>
+                            <td>{{ totalStats }}</td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
         </div>
@@ -106,12 +109,12 @@ export default {
 
     computed: {
         maxStatDif() {
-            const maxStat = Math.max(...this.pokemon.stats.map((stat) => stat.base_stat))
+            const maxStat = Math.max(...Object.values(this.pokemon.stats))
             return this.barWidth / maxStat
         },
 
         totalStats() {
-            return this.pokemon.stats.reduce((acc, stat) => acc + stat.base_stat, 0)
+            return Object.values(this.pokemon.stats).reduce((acc, stat) => acc + stat, 0)
         },
 
         highestTotalStats() {

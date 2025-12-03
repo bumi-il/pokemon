@@ -58,15 +58,15 @@ export const usePokemonsStore = defineStore('Pokemons', {
                 ascending: (filteredPokemons) => {
                     return filteredPokemons.sort(
                         (a, b) =>
-                            a.stats.reduce((acc, stat) => acc + stat.base_stat, 0) -
-                            b.stats.reduce((acc, stat) => acc + stat.base_stat, 0),
+                            Object.values(a.stats).reduce((acc, stat) => acc + stat, 0) -
+                            Object.values(b.stats).reduce((acc, stat) => acc + stat, 0),
                     );
                 },
                 descending: (filteredPokemons) => {
                     return filteredPokemons.sort(
                         (a, b) =>
-                            b.stats.reduce((acc, stat) => acc + stat.base_stat, 0) -
-                            a.stats.reduce((acc, stat) => acc + stat.base_stat, 0),
+                            Object.values(b.stats).reduce((acc, stat) => acc + stat, 0) -
+                            Object.values(a.stats).reduce((acc, stat) => acc + stat, 0),
                     );
                 },
             },
@@ -152,7 +152,7 @@ export const usePokemonsStore = defineStore('Pokemons', {
         },
 
         totalStats(stats) {
-            return stats.reduce((acc, stat) => acc + stat.base_stat, 0);
+            return Object.values(stats).reduce((acc, stat) => acc + stat, 0);
         },
 
         cleanFilters() {
