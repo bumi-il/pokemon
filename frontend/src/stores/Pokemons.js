@@ -5,9 +5,12 @@ export const usePokemonsStore = defineStore('Pokemons', {
     state: () => ({
         pokemons: null,
         compareMode: false,
+        chatMode: false,
+        chatInput: '',
         selectedMainPokemon: null,
         selectedSecondaryPokemon: null,
         showCompareStats: false,
+        pokemonsWithChat: null,
         filters: {
             userInput: '',
             height: {
@@ -18,6 +21,7 @@ export const usePokemonsStore = defineStore('Pokemons', {
                 min: null,
                 max: null,
             },
+            withChat: false,
         },
         sortType: 'id',
         order: 'ascending',
@@ -101,6 +105,11 @@ export const usePokemonsStore = defineStore('Pokemons', {
                     (pokemon) => pokemon.weight / 10 <= this.filters.weight.max,
                 );
             }
+            if (this.filters.withChat) {
+                filteredPokemonsArr = filteredPokemonsArr.filter((pokemon) =>
+                    this.pokemonsWithChat.includes(pokemon.id),
+                );
+            }
             return this.sorts[this.sortType][this.order](filteredPokemonsArr);
             // return filteredPokemonsArr
         },
@@ -126,11 +135,11 @@ export const usePokemonsStore = defineStore('Pokemons', {
             // localStorage.setItem('pokemons', 'null');
             const localData = localStorage.getItem('pokemons');
 
-            if (localData != 'null') {
+            if (localData && localData !== 'null') {
                 this.pokemons = await JSON.parse(localData);
             } else {
                 const res = await API.getAllPokemons();
-                if (!res.success) {
+                if (!res?.success) {
                     return;
                 }
                 this.pokemons = res.data.map((pokemon) => {
@@ -139,6 +148,15 @@ export const usePokemonsStore = defineStore('Pokemons', {
                 });
                 localStorage.setItem('pokemons', JSON.stringify(this.pokemons));
             }
+        },
+
+        async getAllPokemonsThatHaveCats() {
+            const res = await API.getAllPokemonsThatHaveChat('0');
+            if (!res?.success) {
+                this.pokemonsWithChat = [];
+                return;
+            }
+            this.pokemonsWithChat = res.data;
         },
 
         like(id) {

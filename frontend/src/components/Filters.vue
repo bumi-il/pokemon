@@ -4,6 +4,10 @@
         <p @click="showMoreFilters = !showMoreFilters">{{ showMoreFilters ? 'Hide Filters.' : 'More Filters' }}</p>
         <div :class="showMoreFilters ? 'filters-cont show' : 'filters-cont'">
             <p class="clean" @click="handleClean">clean filters</p>
+            <div>
+                <input type="checkbox" v-model="pokemonStore.filters.withChat" id="checkbox">
+                <label for="checkbox">With Chat</label>
+            </div>
             <div class="range">
                 <p>Height <span>(m)</span></p>
                 <div>

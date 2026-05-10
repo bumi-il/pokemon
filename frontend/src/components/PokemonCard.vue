@@ -2,7 +2,11 @@
     <div @click="handleRouteChange" class="pokemon-card">
         <div>
             <p>#{{ pokemon.id }}</p>
-            <p class="like" @click.stop="handleLike" :style="pokemon.liked && { backgroundColor: '#cfc'}">👍</p>
+            <div class="symbols">
+                <p class="chat" @click.stop="handleChat"
+                    :style="pokemonStore.pokemonsWithChat.includes(pokemon.id) && { backgroundColor: '#cfc' }">💬</p>
+                <p class="like" @click.stop="handleLike" :style="pokemon.liked && { backgroundColor: '#cfc' }">👍</p>
+            </div>
         </div>
         <h2>{{ pokemon.name }}</h2>
         <img :src="pokemon.sprites.best_front_default || 'pokemon-no-img.png'" :alt="pokemon.name">
@@ -11,7 +15,6 @@
 
 <script>
 import { usePokemonsStore } from '@/stores/Pokemons';
-import { RouterLink } from 'vue-router';
 
 export default {
     props: ['pokemon'],
@@ -29,6 +32,11 @@ export default {
             } else {
                 this.pokemonStore.like(this.pokemon.id)
             }
+        },
+
+        handleChat() {
+            this.pokemonStore.chatMode = true
+            this.handleRouteChange()
         },
 
         handleRouteChange() {
@@ -61,6 +69,17 @@ export default {
 .pokemon-card>div {
     display: flex;
     justify-content: space-between;
+}
+
+.symbols {
+    display: flex;
+    gap: 5px;
+}
+
+.chat {
+    background-color: #ccc;
+    border-radius: .5rem;
+    padding: .2rem;
 }
 
 .like {

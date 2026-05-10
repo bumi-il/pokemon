@@ -35,7 +35,7 @@ export default {
     },
 
     mounted() {
-        const timeout = setTimeout(() => {
+        setTimeout(() => {
             this.showComponent = true
         }, 500);
     },

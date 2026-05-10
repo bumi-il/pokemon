@@ -6,15 +6,7 @@
 </template>
 
 <script>
-import Back from '@/components/Back.vue';
-
-export default {
-    components: { Back },
-
-    mounted() {
-        
-    },
-}
+export default {}
 </script>
 
 <style scoped>

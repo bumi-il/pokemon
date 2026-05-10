@@ -1,7 +1,7 @@
 <template>
     <div>
-        <div @click="blokCards = !blokCards">{{ blokCards ? 'card' : 'block' }}</div>
-        <div class="pokemons" :style="blokCards && { gridTemplateColumns: '1fr'}">
+        <!-- <div @click="blockCards = !blockCards">{{ blockCards ? 'card' : 'block' }}</div> -->
+        <div class="pokemons" :style="blockCards && { gridTemplateColumns: '1fr' }">
             <PokemonCard v-for="(pokemon, index) in pokemonsStore.filteredPokemons" :key="index" :pokemon="pokemon" />
         </div>
     </div>
@@ -15,12 +15,13 @@ export default {
     data() {
         return {
             pokemonsStore: usePokemonsStore(),
-            blokCards: false,
+            blockCards: false,
         }
     },
 
     created() {
         this.pokemonsStore.compareMode = false
+        this.pokemonsStore.chatMode = false
         this.pokemonsStore.selectedMainPokemon = null
         this.pokemonsStore.selectedSecondaryPokemon = null
         this.pokemonsStore.showCompareStats = false

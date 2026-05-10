@@ -141,8 +141,12 @@ vite.config.ts.timestamp-*
 .vite/
 
 *.cmd
-package-lock.json
 .vscode/
 
-# TODO - remove this
-backend flask/
+# Python / Flask
+__pycache__/
+*.py[cod]
+.venv/
+instance/
+*.db
+pokemon.png

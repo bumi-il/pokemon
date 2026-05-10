@@ -1,25 +1,31 @@
 <template>
     <div class="pokemon-page">
         <CompareStats />
-        <button v-if="!pokemonStore.compareMode" @click="handleClose" class="btn-compare">Compare</button>
-        <button v-if="pokemonStore.bothPokemonsSelected && !pokemonStore.showCompareStats" @click="pokemonStore.showCompareStats = true" class="btn-stats">Stats</button>
+        <div class="btns">
+            <button v-if="!pokemonStore.compareMode && !pokemonStore.chatMode" @click="handleChat">Chat</button>
+            <button v-if="!pokemonStore.compareMode && !pokemonStore.chatMode" @click="handleCompare">Compare</button>
+        </div>
+        <button v-if="pokemonStore.bothPokemonsSelected && !pokemonStore.showCompareStats"
+            @click="pokemonStore.showCompareStats = true" class="btn-stats">Stats</button>
         <div class="pokemons-info">
-            <div :class="pokemonStore.compareMode ? 'main-pokemon compare' : 'main-pokemon'">
-                <PokemonDetailedCard :pokemon="pokemonStore.selectedMainPokemon"/>
+            <div :class="pokemonStore.compareMode || pokemonStore.chatMode ? 'main-pokemon compare' : 'main-pokemon'">
+                <PokemonDetailedCard :pokemon="pokemonStore.selectedMainPokemon" />
             </div>
             <Compare v-if="pokemonStore.compareMode" />
+            <Chat v-if="pokemonStore.chatMode" />
         </div>
     </div>
 </template>
 
 <script>
+import Chat from '@/components/Chat.vue';
 import Compare from '@/components/Compare.vue';
 import CompareStats from '@/components/CompareStats.vue';
 import PokemonDetailedCard from '@/components/PokemonDetailedCard.vue';
 import { usePokemonsStore } from '@/stores/Pokemons';
 
 export default {
-    components: { Compare, PokemonDetailedCard, CompareStats },
+    components: { Compare, PokemonDetailedCard, CompareStats, Chat },
 
     data() {
         return {
@@ -28,23 +34,27 @@ export default {
     },
 
     mounted() {
-        window.scrollTo(0,0)
+        window.scrollTo(0, 0)
         document.body.style.overflow = 'hidden'
     },
-    
+
     unmounted() {
         document.body.style.overflow = 'auto'
     },
 
     created() {
         this.pokemonStore.filters.userInput = ''
-        this.pokemonStore.selectedMainPokemon = this.pokemonStore.pokemons.find((pokemon) => pokemon.id == this.$route.params.id)        
+        this.pokemonStore.selectedMainPokemon = this.pokemonStore.pokemons.find((pokemon) => pokemon.id == this.$route.params.id)
     },
 
     methods: {
-        handleClose() {
+        handleCompare() {
             this.pokemonStore.compareMode = true
             this.pokemonStore.selectedSecondaryPokemon = null
+        },
+
+        handleChat() {
+            this.pokemonStore.chatMode = true
         }
     },
 }
@@ -60,10 +70,12 @@ export default {
     display: flex;
 }
 
-.btn-compare {
+.btns {
     position: absolute;
     top: 1rem;
     right: 1rem;
+    display: flex;
+    gap: 1rem;
 }
 
 .btn-stats {
